@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cee marka kiti</title>
+    <meta
+      name="description"
+      content="Pencerenin arkasından bakan altı 3D karakter, ince çizgili arayüz, mikro animasyonlar ve tarayıcıda üretilen sesler."
+    />
+    <meta property="og:title" content="Cee marka kiti" />
+    <meta property="og:description" content="Pencerenin arkasından bakan altı 3D karakter. İmlecini takip ediyorlar." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://hasaneyldrm.github.io/cee-brand-kit/" />
+    <meta property="og:image" content="https://hasaneyldrm.github.io/cee-brand-kit/assets/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap" />
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/heads.css" />
+    <link rel="stylesheet" href="css/demo.css" />
+    <link rel="stylesheet" href="css/kit.css" />
+    <script type="module" src="js/main.js"></script>
+  </head>
+  <body>
+    <header class="hero blueprint">
+      <div class="wrap">
+        <div class="hero-top">
+          <span class="wordmark on-dark">cee</span>
+          <button class="button quiet small" id="sound-toggle" type="button" aria-pressed="false">Sesi aç</button>
+        </div>
+        <div class="hero-text">
+          <h1>İşin sakin, ekibin canlı hâli.</h1>
+          <p>Arayüz beyaz, ince çizgili ve sessiz. Sıcaklığı ekipteki yüzler veriyor.</p>
+        </div>
+        <div class="peek">
+          <button class="head" type="button" data-head="defne"></button>
+          <button class="head" type="button" data-head="mert"></button>
+          <button class="head" type="button" data-head="zeynep"></button>
+          <button class="head" type="button" data-head="deniz"></button>
+          <button class="head" type="button" data-head="ece"></button>
+          <button class="head" type="button" data-head="kaan"></button>
+        </div>
+
+        <div class="window" id="board">
+          <nav class="sidebar" aria-label="Örnek menü">
+            <span class="wordmark">cee</span>
+            <ul class="menu" style="--selected: 1">
+              <li>
+                <button type="button">
+                  <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#home" /></svg>Ana sayfa
+                </button>
+              </li>
+              <li>
+                <button type="button" aria-current="page">
+                  <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#check" /></svg>Görevler
+                </button>
+              </li>
+              <li>
+                <button type="button">
+                  <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#chat" /></svg>Geri bildirim
+                </button>
+              </li>
+              <li>
+                <button type="button">
+                  <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#map" /></svg>Yol haritası
+                </button>
+              </li>
+              <li>
+                <button type="button">
+                  <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#cal" /></svg>Takvim
+                </button>
+              </li>
+              <li>
+                <button type="button">
+                  <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#bell" /></svg>Bildirimler
+                </button>
+              </li>
+            </ul>
+          </nav>
+          <div>
+            <div class="toolbar">
+              <h2>Aralık sprinti</h2>
+              <button class="button quiet small" id="only-bugs" type="button" aria-pressed="false">
+                <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#filter" /></svg>Hatalar
+              </button>
+              <button class="button small" id="add-task" type="button">Yeni görev</button>
+            </div>
+            <h3 class="group-title">Sırada <span data-count="todo"></span></h3>
+            <div data-list="todo"></div>
+            <h3 class="group-title">Sürüyor <span data-count="doing"></span></h3>
+            <div data-list="doing"></div>
+            <h3 class="group-title">Bitti <span data-count="done"></span></h3>
+            <div data-list="done"></div>
+          </div>
+          <div class="summary">
+            <h3>Duruma göre iş</h3>
+            <div class="bars">
+              <i data-bar="todo"></i>
+              <i data-bar="doing"></i>
+              <i data-bar="testing"></i>
+              <i data-bar="done"></i>
+            </div>
+            <div class="bar-labels"><span>Sırada</span><span>Sürüyor</span><span>Testte</span><span>Bitti</span></div>
+            <ul class="people">
+              <li>
+                <img class="avatar" style="--ground: var(--peach)" src="assets/portraits/ece.webp" alt="Ece" />Ece<span
+                  >12 iş</span
+                >
+              </li>
+              <li>
+                <img
+                  class="avatar"
+                  style="--ground: var(--butter)"
+                  src="assets/portraits/kaan.webp"
+                  alt="Kaan"
+                />Kaan<span>9 iş</span>
+              </li>
+              <li>
+                <img
+                  class="avatar"
+                  style="--ground: var(--leaf)"
+                  src="assets/portraits/defne.webp"
+                  alt="Defne"
+                />Defne<span>8 iş</span>
+              </li>
+              <li>
+                <img
+                  class="avatar"
+                  style="--ground: var(--sky)"
+                  src="assets/portraits/deniz.webp"
+                  alt="Deniz"
+                />Deniz<span>6 iş</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section>
+      <div class="wrap">
+        <h2>Ce-e! oyunundan Cee</h2>
+        <p class="lead">
+          Sarı kafa, mavi çizginin arkasından bakar. Üstüne gelince saklanıp geri çıkar. Uygulama ikonunda 3D, arayüzde
+          düz kullanılır.
+        </p>
+        <div class="logos">
+          <div class="app-icon smoke"><img src="assets/icon.webp" alt="Cee uygulama ikonu, 3D" /></div>
+          <div class="on-paper"><span class="wordmark">cee</span></div>
+          <div class="blueprint"><span class="wordmark on-dark">cee</span></div>
+          <div class="on-honey"><span class="wordmark mono">cee</span></div>
+          <div class="on-night"><span class="wordmark on-dark">cee</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="follow">
+      <div class="wrap">
+        <h2>Altı karakter, tek ışık</h2>
+        <p class="lead">
+          Işık hep sol üstten gelir. Yüzeyler mat, yanaklar sıcak, gözler küçük ve parlak. İmlece bakar, arada göz
+          kırparlar.
+        </p>
+      </div>
+      <div class="cast">
+        <div style="--ground: var(--sky)"><button class="head" type="button" data-head="mert"></button></div>
+        <div style="--ground: var(--peach)"><button class="head" type="button" data-head="ece"></button></div>
+        <div style="--ground: var(--leaf)"><button class="head" type="button" data-head="defne"></button></div>
+        <div style="--ground: var(--butter)"><button class="head" type="button" data-head="kaan"></button></div>
+        <div style="--ground: var(--lilac)"><button class="head" type="button" data-head="zeynep"></button></div>
+        <div style="--ground: var(--sky)"><button class="head" type="button" data-head="deniz"></button></div>
+      </div>
+      <div class="wrap">
+        <ul class="moods">
+          <li>
+            <img src="assets/moods/happy.webp" alt="" />
+            <div>
+              <h3>Mutlu</h3>
+              <p>İş bitti, kayıt başarılı</p>
+            </div>
+          </li>
+          <li>
+            <img src="assets/moods/wink.webp" alt="" />
+            <div>
+              <h3>Göz kırpan</h3>
+              <p>İpucu, kısayol, davet</p>
+            </div>
+          </li>
+          <li>
+            <img src="assets/moods/wow.webp" alt="" />
+            <div>
+              <h3>Şaşkın</h3>
+              <p>Yeni özellik, büyük rakam</p>
+            </div>
+          </li>
+          <li>
+            <img src="assets/moods/think.webp" alt="" />
+            <div>
+              <h3>Düşünen</h3>
+              <p>Arama ve yükleme anı</p>
+            </div>
+          </li>
+          <li>
+            <img src="assets/moods/oops.webp" alt="" />
+            <div>
+              <h3>Üzgün</h3>
+              <p>Hata, kayıp bağlantı</p>
+            </div>
+          </li>
+          <li>
+            <img src="assets/moods/sleep.webp" alt="" />
+            <div>
+              <h3>Uyuyan</h3>
+              <p>Boş liste, sessiz mod</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="smoke">
+      <div class="wrap">
+        <h2>Çok beyaz, tek mavi</h2>
+        <p class="lead">
+          Alanlar kullanım oranını gösterir. Mavi yalnız ana eylemde ve seçili öğede, diğer canlı renkler yalnız
+          durumda. Kodu kopyalamak için renge bas.
+        </p>
+        <div class="palette">
+          <button type="button" style="--color: var(--paper); --share: 34">Kâğıt<span>#FFFFFF</span></button>
+          <button type="button" style="--color: var(--smoke); --share: 14">Duman<span>#F6F7F9</span></button>
+          <button type="button" style="--color: var(--line); --share: 8">Çizgi<span>#E7E9EE</span></button>
+          <button type="button" class="on-dark" style="--color: var(--ink); --share: 12">
+            Mürekkep<span>#14171F</span>
+          </button>
+          <button type="button" class="on-dark" style="--color: var(--blue); --share: 17">
+            Mavi<span>#2460F5</span>
+          </button>
+          <button type="button" style="--color: var(--coral); --share: 8">Mercan<span>#FF5D5D</span></button>
+          <button type="button" style="--color: var(--honey); --share: 8">Bal<span>#FFC24A</span></button>
+          <button type="button" style="--color: var(--mint); --share: 8">Nane<span>#12C48B</span></button>
+        </div>
+        <ul class="grounds">
+          <li style="--color: var(--peach)">Şeftali #FFE0D2</li>
+          <li style="--color: var(--butter)">Tereyağı #FFEFC7</li>
+          <li style="--color: var(--sky)">Gök #DCE7FF</li>
+          <li style="--color: var(--leaf)">Yaprak #D2F4E6</li>
+          <li style="--color: var(--lilac)">Leylak #E8E2FF</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap type">
+        <div class="type-specimen" aria-hidden="true">Ğğ</div>
+        <div>
+          <h2>Onest</h2>
+          <p class="lead">
+            Yuvarlak ama ciddi. Türkçe karakterleri tam. Hiyerarşiyi renk değil, boyut ve kalınlık kurar.
+          </p>
+          <ul class="type-scale">
+            <li><span class="type-display">Günaydın Ece</span><small>52 / 600</small></li>
+            <li><span class="type-title">Bugün üç işin var</span><small>28 / 600</small></li>
+            <li><span class="type-heading">Ödeme ekranını test et</span><small>18 / 600</small></li>
+            <li><span>Kart bilgisi girilince buton açılmıyor.</span><small>16 / 400</small></li>
+            <li><span class="type-caption">12 dakika önce güncellendi</span><small>13 / 400</small></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="smoke">
+      <div class="wrap">
+        <h2>Önce boşluk, sonra çizgi, en son gölge</h2>
+        <p class="lead">Yumuşak hissin kaynağı bu sıra. Bir alanı ayırmak için hep soldaki yöntemden başla.</p>
+        <div class="surfaces">
+          <div>
+            <div class="surface-demo by-space">
+              <ul>
+                <li>Bugün</li>
+                <li>Toplantı notları</li>
+                <li>Fatura onayı</li>
+              </ul>
+              <ul>
+                <li>Yarın</li>
+                <li>Sürüm hazırlığı</li>
+              </ul>
+            </div>
+            <h3>Boşluk</h3>
+            <p>Grup içi 4 px, gruplar arası 24 px.</p>
+          </div>
+          <div>
+            <div class="surface-demo by-line">
+              <ul>
+                <li>Toplantı notları</li>
+                <li>Fatura onayı</li>
+                <li>Sürüm hazırlığı</li>
+              </ul>
+            </div>
+            <h3>Çizgi</h3>
+            <p>1 px, #E7E9EE. Satırların arasında, çevresinde değil.</p>
+          </div>
+          <div>
+            <div class="surface-demo by-shadow">
+              <ul>
+                <li>Düzenle</li>
+                <li>Kopyala</li>
+                <li class="danger">Sil</li>
+              </ul>
+            </div>
+            <h3>Gölge</h3>
+            <p>Geniş ve soluk. Yalnız üstte açılan menü ve pencerede.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>Parçalar</h2>
+        <div class="parts">
+          <div>
+            <h3>Buton</h3>
+            <div class="inline">
+              <button class="button" type="button">Görevi kaydet</button>
+              <button class="button quiet" type="button">Vazgeç</button>
+              <button class="button dark" type="button">Ekibi davet et</button>
+            </div>
+          </div>
+          <div>
+            <h3>Giriş alanı</h3>
+            <label class="field-label" for="task-name">Görev adı</label>
+            <input class="field" id="task-name" type="text" value="Ödeme ekranını test et" />
+          </div>
+          <div>
+            <h3>Durum</h3>
+            <ul class="statuses">
+              <li>
+                <svg class="status" aria-hidden="true"><use href="assets/icons.svg#status-todo" /></svg>Sırada
+              </li>
+              <li>
+                <svg class="status" aria-hidden="true"><use href="assets/icons.svg#status-doing" /></svg>Sürüyor
+              </li>
+              <li>
+                <svg class="status" aria-hidden="true"><use href="assets/icons.svg#status-testing" /></svg>Testte
+              </li>
+              <li>
+                <svg class="status" aria-hidden="true"><use href="assets/icons.svg#status-done" /></svg>Bitti
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h3>Ayar</h3>
+            <label class="setting"
+              >Günlük özet gönder<input class="switch" id="daily-summary" type="checkbox" checked
+            /></label>
+            <label class="setting"
+              >Hafta sonu sessiz kal<input class="switch" id="quiet-weekend" type="checkbox"
+            /></label>
+          </div>
+          <div>
+            <h3>İkon</h3>
+            <div class="icons">
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#home" /></svg>
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#check" /></svg>
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#chat" /></svg>
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#map" /></svg>
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#bell" /></svg>
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#cal" /></svg>
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#user" /></svg>
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#search" /></svg>
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#filter" /></svg>
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#clip" /></svg>
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#heart" /></svg>
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#clock" /></svg>
+            </div>
+          </div>
+          <div>
+            <h3>Kişi</h3>
+            <div class="inline">
+              <img class="avatar large" style="--ground: var(--sky)" src="assets/portraits/mert.webp" alt="Mert" />
+              <img class="avatar large" style="--ground: var(--peach)" src="assets/portraits/ece.webp" alt="Ece" />
+              <img class="avatar large" style="--ground: var(--leaf)" src="assets/portraits/defne.webp" alt="Defne" />
+              <img class="avatar large" style="--ground: var(--butter)" src="assets/portraits/kaan.webp" alt="Kaan" />
+              <img
+                class="avatar large"
+                style="--ground: var(--lilac)"
+                src="assets/portraits/zeynep.webp"
+                alt="Zeynep"
+              />
+              <img class="avatar large" style="--ground: var(--sky)" src="assets/portraits/deniz.webp" alt="Deniz" />
+            </div>
+            <p class="note">Fotoğrafı olmayan herkese bir karakter atanır.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="follow">
+      <div class="wrap">
+        <h2>Kısa hareket, kısık ses</h2>
+        <p class="lead">
+          Çoğu hareket yarım saniyede biter ve hafifçe yaylanır. Ses yalnız kullanıcı açarsa çalar. Dinlemek için
+          kartlara bas.
+        </p>
+        <div class="sounds">
+          <button type="button" data-sound="peekaboo" style="--ground: var(--butter)">
+            <canvas aria-hidden="true"></canvas>
+            <b>Ce-e</b>
+            <span>Karakterin üstüne gelince. Her birinin sesi farklı.</span>
+          </button>
+          <button type="button" data-sound="done" style="--ground: var(--leaf)">
+            <canvas aria-hidden="true"></canvas>
+            <b>Bitti</b>
+            <span>İş tamamlanınca. Yazı çizilir, kişi zıplar.</span>
+          </button>
+          <button type="button" data-sound="add" style="--ground: var(--sky)">
+            <canvas aria-hidden="true"></canvas>
+            <b>Ekle</b>
+            <span>Yeni satır açılırken, anahtar açılınca.</span>
+          </button>
+          <button type="button" data-sound="undo" style="--ground: var(--peach)">
+            <canvas aria-hidden="true"></canvas>
+            <b>Geri al</b>
+            <span>İş geri açılınca, anahtar kapanınca.</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="blueprint">
+      <div class="wrap">
+        <h2>Mobilde daha büyük, daha sıcak</h2>
+        <p class="lead">Aynı renk, çizgi ve köşe. Karakter büyür, ekranda tek ana buton kalır.</p>
+        <div class="phones">
+          <div class="phone">
+            <div class="phone-bar"><span>9:41</span><span>Cee</span></div>
+            <h3>Günaydın Ece</h3>
+            <p>Bugün üç işin var.</p>
+            <div class="card greeting"><button class="head" type="button" data-head="ece"></button></div>
+            <ul class="card">
+              <li>
+                <svg class="status" aria-hidden="true"><use href="assets/icons.svg#status-doing" /></svg>Toplu düzenleme
+              </li>
+              <li>
+                <svg class="status" aria-hidden="true"><use href="assets/icons.svg#status-todo" /></svg>Fatura onayı
+              </li>
+              <li>
+                <svg class="status" aria-hidden="true"><use href="assets/icons.svg#status-testing" /></svg>Yeni giriş
+                ekranı
+              </li>
+            </ul>
+            <button class="button" id="start-day" type="button">Güne başla</button>
+          </div>
+          <div class="phone">
+            <div class="phone-bar"><span>9:41</span><span>Sprint</span></div>
+            <h3>Aralık sprinti</h3>
+            <p>9 gün kaldı</p>
+            <div class="progress">
+              <i style="--share: 46%; --color: var(--mint)"></i>
+              <i style="--share: 12%; --color: var(--blue)"></i>
+              <i style="--share: 22%; --color: var(--honey)"></i>
+            </div>
+            <div class="card">
+              <b>Sürüyor</b>
+              <ul>
+                <li>
+                  <svg class="status" aria-hidden="true"><use href="assets/icons.svg#status-doing" /></svg>Toplu
+                  düzenleme<img
+                    class="avatar"
+                    style="--ground: var(--peach)"
+                    src="assets/portraits/ece.webp"
+                    alt="Ece"
+                  />
+                </li>
+                <li>
+                  <svg class="status" aria-hidden="true"><use href="assets/icons.svg#status-doing" /></svg>Ödeme
+                  testi<img
+                    class="avatar"
+                    style="--ground: var(--butter)"
+                    src="assets/portraits/kaan.webp"
+                    alt="Kaan"
+                  />
+                </li>
+              </ul>
+            </div>
+            <div class="card">
+              <b>Bitti</b>
+              <ul>
+                <li>
+                  <svg class="status" aria-hidden="true"><use href="assets/icons.svg#status-done" /></svg>Tarihe göre
+                  sırala<img
+                    class="avatar"
+                    style="--ground: var(--lilac)"
+                    src="assets/portraits/zeynep.webp"
+                    alt="Zeynep"
+                  />
+                </li>
+                <li>
+                  <svg class="status" aria-hidden="true"><use href="assets/icons.svg#status-done" /></svg>Yeni ikon
+                  seti<img class="avatar" style="--ground: var(--sky)" src="assets/portraits/deniz.webp" alt="Deniz" />
+                </li>
+              </ul>
+            </div>
+            <button class="button" type="button">Yeni görev</button>
+          </div>
+          <div class="phone">
+            <div class="phone-bar"><span>9:41</span><span>Bildirimler</span></div>
+            <div class="empty">
+              <div class="empty-picture"><img src="assets/moods/sleep.webp" alt="" /></div>
+              <h3>Yeni bildirim yok</h3>
+              <p>Biri senden bahsedince burada görürsün.</p>
+            </div>
+            <button class="button quiet" type="button">Bildirim ayarları</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>Ürünün dışında</h2>
+        <div class="outside">
+          <div class="poster">
+            <p>Pazartesi toplantısı kısaldı.</p>
+            <span class="wordmark mono">cee</span>
+            <img src="assets/portraits/deniz.webp" alt="Mavi bereli, sakallı karakter" />
+          </div>
+          <ul class="notifications">
+            <li>
+              <img src="assets/icon.webp" alt="" />
+              <div><b>Kaan görevi bitirdi</b>Ödeme ekranını test et</div>
+            </li>
+            <li>
+              <img src="assets/icon.webp" alt="" />
+              <div><b>Defne seni bekliyor</b>Fatura onayı bugün bitiyor</div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="follow">
+      <div class="wrap">
+        <h2>Web ve mobilin ortak değerleri</h2>
+        <div class="code">
+          <button class="button quiet small" id="copy-tokens" type="button">Kopyala</button>
+          <pre id="tokens"></pre>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="wrap">
+        Cee çalışma adıdır. Ekranlardaki kişiler, görevler ve sayılar örnektir.
+        <a href="https://github.com/hasaneyldrm/cee-brand-kit">Kaynak kod</a>
+      </div>
+    </footer>
+  </body>
+</html>

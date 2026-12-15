@@ -1,0 +1,46 @@
+:root {
+  /* colour */
+  --blue: #2460f5;
+  --night: #0e1a3a;
+  --ink: #14171f;
+  --muted: #667085;
+  --line: #e7e9ee;
+  --smoke: #f6f7f9;
+  --paper: #ffffff;
+  --coral: #ff5d5d;
+  --honey: #ffc24a;
+  --mint: #12c48b;
+
+  /* grounds for characters */
+  --peach: #ffe0d2;
+  --butter: #ffefc7;
+  --sky: #dce7ff;
+  --leaf: #d2f4e6;
+  --lilac: #e8e2ff;
+
+  /* corners */
+  --r-tag: 8px;
+  --r-control: 12px;
+  --r-card: 20px;
+  --r-sheet: 32px;
+
+  /* shadow */
+  --lift: 0 0 0 1px rgb(14 26 58 / 0.06), 0 1px 2px rgb(14 26 58 / 0.05);
+  --float: 0 0 0 1px rgb(14 26 58 / 0.06), 0 24px 60px -16px rgb(14 26 58 / 0.22);
+
+  /* spacing, in steps of 4 */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s6: 24px;
+  --s10: 40px;
+
+  /* motion */
+  --fast: 140ms; /* press, colour */
+  --move: 420ms; /* things that travel */
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --glide: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --font: 'Onest', system-ui, sans-serif;
+}

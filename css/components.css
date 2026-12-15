@@ -1,0 +1,259 @@
+/* Wordmark */
+
+.wordmark {
+  --ledge: var(--blue);
+  --face: var(--honey);
+
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.wordmark.on-dark {
+  --ledge: #fff;
+}
+
+.wordmark.mono {
+  --ledge: var(--ink);
+  --face: #fff;
+}
+
+.wordmark svg {
+  width: 1.2em;
+  height: 0.986em;
+}
+
+.wordmark .face {
+  fill: var(--face);
+}
+.wordmark .ledge {
+  fill: var(--ledge);
+}
+
+.wordmark .eyes {
+  fill: var(--ink);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blink 5.2s infinite;
+}
+
+.wordmark:hover .peeker {
+  animation: duck 0.9s var(--glide);
+}
+
+@keyframes blink {
+  0%,
+  95%,
+  100% {
+    transform: scaleY(1);
+  }
+  97.5% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes duck {
+  35%,
+  50% {
+    transform: translateY(30px);
+  }
+}
+
+/* Buttons */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: var(--r-control);
+  background: var(--blue);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.22),
+    0 1px 2px rgb(14 26 58 / 0.25);
+  color: #fff;
+  font: 500 15px/1 var(--font);
+  cursor: pointer;
+  transition:
+    transform var(--fast) var(--glide),
+    background var(--fast);
+}
+
+.button:hover {
+  background: #1b52dc;
+}
+.button:active {
+  transform: scale(0.96);
+}
+
+.button.quiet {
+  background: #fff;
+  box-shadow: var(--lift);
+  color: var(--ink);
+}
+
+.button.quiet:hover {
+  background: var(--smoke);
+}
+.button.dark {
+  background: var(--ink);
+}
+
+.button.small {
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.button[aria-pressed='true'] {
+  background: var(--sky);
+  color: #1746bd;
+}
+
+:is(.button, .field, .switch):focus-visible {
+  outline: 3px solid rgb(36 96 245 / 0.35);
+  outline-offset: 2px;
+}
+
+/* Form */
+
+.field-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.field {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 14px;
+  border: 1px solid #d9dde5;
+  border-radius: var(--r-control);
+  background: #fff;
+  color: var(--ink);
+  font: 16px var(--font);
+}
+
+.setting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  font-size: 15px;
+}
+
+.setting + .setting {
+  border-top: 1px solid var(--line);
+}
+
+.switch {
+  position: relative;
+  flex: none;
+  width: 50px;
+  height: 30px;
+  margin: 0;
+  border-radius: 15px;
+  background: #d5d9e2;
+  appearance: none;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.switch::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 24px;
+  height: 24px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(14 26 58 / 0.3);
+  transition:
+    transform 0.34s var(--spring),
+    width var(--fast);
+}
+
+.switch:active::after {
+  width: 28px;
+}
+.switch:checked {
+  background: var(--blue);
+}
+.switch:checked::after {
+  transform: translateX(20px);
+}
+.switch:checked:active::after {
+  transform: translateX(16px);
+}
+
+/* Icons, avatars, tags */
+
+.icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.status {
+  flex: none;
+  display: block;
+  width: 16px;
+  height: 16px;
+  transition: transform var(--fast) var(--glide);
+}
+
+.avatar {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  padding: 2px;
+  border-radius: 50%;
+  background: var(--ground, var(--sky));
+}
+
+.avatar.large {
+  width: 44px;
+  height: 44px;
+}
+
+.tag {
+  padding: 3px 9px;
+  border-radius: var(--r-tag);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: #475067;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+@keyframes hop {
+  30% {
+    transform: translateY(-9px) rotate(-8deg);
+  }
+  60% {
+    transform: translateY(0) scale(1.1, 0.9);
+  }
+}
+
+@keyframes wobble {
+  25% {
+    transform: rotate(-7deg);
+  }
+  60% {
+    transform: rotate(6deg);
+  }
+}
