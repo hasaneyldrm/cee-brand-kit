@@ -15,6 +15,11 @@
   font-size: 32px;
 }
 
+.hero-actions {
+  display: flex;
+  gap: 8px;
+}
+
 .hero-text {
   display: flex;
   flex-wrap: wrap;

@@ -1,40 +1,52 @@
 # Cee
 
-Pencerenin arkasından bakan altı 3D karakterin etrafına kurulmuş bir marka kiti. İmlecini takip ederler, göz kırparlar, üstlerine gelince "ce-e!" derler.
+A free brand kit built around six 3D heads that peek over an app window. They follow your cursor, blink, and say "ce-e!" (Turkish for peekaboo) when you hover over them.
 
-**Canlı:** https://hasaneyldrm.github.io/cee-brand-kit/
+[Live demo](https://hasaneyldrm.github.io/cee-brand-kit/) · [Download the kit](https://github.com/hasaneyldrm/cee-brand-kit/releases/latest/download/cee-brand-kit.zip)
 
-![Cee](assets/og.png)
+![Logo, typeface, characters, colours and components of the Cee brand kit](docs/overview.webp)
 
-*A brand kit built around six 3D heads that peek over an app window, follow your cursor and say "peekaboo". Plain HTML, CSS and JS. Characters are modelled in Python with Blender, sounds are synthesised with Web Audio.*
+Use it in your own project, commercial or not. Change the name and the colours and make it yours. The text in the demo is in Turkish.
 
-## Çalıştır
+## What's in the download
 
-Derleme adımı ve bağımlılık yok. JS modülleri `file://` üzerinden açılmadığı için bir sunucu gerekiyor:
+- `logo/`: the logo for light and dark backgrounds
+- `png/`: characters, moods and app icon with transparent backgrounds
+- `icons/`: line icons as separate SVG files
+- `boards/`: typography, colour and interface rules as images, in Turkish
+- `web/`: the demo page and the Blender scripts, same as this repository
+
+## Run the demo
+
+There is no build step and nothing to install. The page uses JS modules, which browsers won't load from `file://`, so start a local server in the folder that contains `index.html`:
 
 ```sh
 python3 -m http.server
 ```
 
-## Nasıl çalışıyor
+Then open http://localhost:8000.
 
-**Kafalar.** Sayfada 3D motoru yok. Her karakter 15 karelik tek bir görsel: 7 açı, aynı 7 açının gözü kapalı hâli ve bir tepki. `js/heads.js` imlecin yerine göre kareyi seçiyor.
+## Use it in your project
 
-**Sesler.** Ses dosyası yok. `js/sound.js` testere dişi bir dalgayı üç filtreden geçirip "e" sesine benzetiyor. Her karakterin perdesi ve ağız boyu farklı. Tarayıcılar tıklamadan önce ses çaldırmadığı için ses kapalı başlıyor.
+**Colours, corners, shadows and motion** are CSS variables in `css/tokens.css`. Copy that file to get the look without the rest.
 
-**Değerler.** Renk, köşe, gölge ve hareket süreleri `css/tokens.css` içinde. Kendi projende kullanmak için bu dosya yeterli.
+**The heads** don't need a 3D engine. Each character is one image with 15 frames: seven angles, the same seven with eyes closed, and one reaction. `js/heads.js` picks the frame from the cursor position.
 
-## Karakterleri değiştir
+**The voices** aren't audio files. `js/sound.js` synthesises them with Web Audio, and each character has its own pitch and mouth size. Browsers block sound until the first click, so it starts muted.
 
-Saç, ten, gözlük ve ifadeler `blender/characters.py` içinde. Blender 5.2 ile denendi. `pack.py` için Pillow gerekiyor.
+## Change the characters
+
+Hair, skin, glasses and expressions are set in `blender/characters.py`. Tested with Blender 5.2. `pack.py` needs Pillow.
 
 ```sh
 blender -b --factory-startup --python blender/render.py -- renders
 python3 blender/pack.py renders assets
 ```
 
-Yalnız bir bölümü üretmek için sona `icon`, `moods`, `heads` veya `portraits` ekle.
+To render only one part, add `icon`, `moods`, `heads` or `portraits` to the end of the first command.
 
-## Not
+## License
 
-Cee çalışma adı. Ekranlardaki kişiler, görevler ve sayılar örnek. Yazı tipi [Onest](https://fonts.google.com/specimen/Onest).
+[MIT](LICENSE). Keep the license notice when you redistribute the files. The typeface is [Onest](https://fonts.google.com/specimen/Onest), loaded from Google Fonts under its own open license.
+
+Cee is a concept brand. The people, tasks and numbers on the screens are made up.
